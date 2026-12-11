@@ -1,0 +1,42 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: #f5f2ea;
+  --color-foreground: #1f3342;
+  --color-border: #e6e0d3;
+  --color-primary: #1a8a82;
+  --color-primary-foreground: #f7f3e9;
+  --color-secondary: #1b3140;
+  --color-secondary-foreground: #f7f3e9;
+  --color-muted: #f0ebe0;
+  --color-muted-foreground: #6a7880;
+  --color-accent: #f0a33b;
+  --color-accent-foreground: #1b3140;
+  --color-destructive: #d9534f;
+  --font-sans: 'Manrope', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-background text-foreground antialiased; font-family: var(--font-sans); min-width: 320px; }
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid #f0a33b; outline-offset: 2px; }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Space Grotesk', sans-serif; }
+}
+
+.leaflet-container { font-family: 'Manrope', sans-serif; z-index: 0; border-radius: inherit; }
+
+/* Keep Leaflet zoom controls clear of the GPS screen header. */
+.gps-screen .leaflet-top.leaflet-left { top: 5.5rem; left: .25rem; }
+@media (min-width: 640px) { .gps-screen .leaflet-top.leaflet-left { top: 7rem; } }
+.gps-screen.gps-immersive .leaflet-top.leaflet-left { top: 0; }
